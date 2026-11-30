@@ -59,6 +59,19 @@ A tabela exibe todas as coletas com informações resumidas:
   Toda edição de coleta exige uma **justificativa obrigatória**. Essa informação é registrada no histórico de alterações para fins de auditoria.
 </Warning>
 
+## Cancelamento e Cotação Padrão
+
+Ao mudar uma coleta com cotação padrão (tipo PADRAO) para **CANCELADA**, o sistema reverte a precificação de forma **cirúrgica**, por pedido:
+
+- **Perna de redespacho** — limpa apenas os campos da perna 2; a cotação normal aprovada pelo gestor permanece intacta;
+- **Cotação padrão integral ('C')** — limpa os valores da padrão e a aprovação automática, como sempre. Uma aprovação feita pelo **gestor** na tela 105 nunca é apagada pelo cancelamento da coleta.
+
+O histórico da coleta registra quantos pedidos tiveram cada perna revertida.
+
+<Note>
+  Coleta **RECUSADA** não reverte a precificação (a coleta ainda existe). Para liberar os pedidos para uma nova coleta padrão, mude de RECUSADA para **CANCELADA** — transição permitida que dispara a reversão.
+</Note>
+
 ## Histórico de Alterações
 
 Cada coleta mantém um registro completo de todas as alterações realizadas, incluindo:
