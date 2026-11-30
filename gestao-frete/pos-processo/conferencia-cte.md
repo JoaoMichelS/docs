@@ -49,6 +49,22 @@ A conferência de CTE é o processo de comparação entre os valores cobrados no
 | **Diferença** | Diferença entre CTE e cotação (CTE - Aprovado) |
 | **Status** | Status da conferência |
 
+## Pedidos com Redespacho — Conferência por Perna
+
+Pedido com **perna de redespacho** gera **dois CTEs** (um por transportadora). Como a conferência é por CTE, cada CTE é conferido contra a **perna da transportadora que o emitiu**, casada pela raiz do CNPJ do emitente:
+
+| CTE emitido por | Valor Aprovado da linha | Rótulo na coluna Vlr Redespacho |
+|---|---|---|
+| Transportadora da **perna principal** | Valor da cotação aprovada pelo gestor | "CTE da principal" |
+| Transportadora do **redespacho** | Rateio da cotação padrão (perna 2) | "CTE do redespacho" |
+| Emitente que **não casa** com nenhuma perna (ou mesma transportadora nas duas) | **Soma** das duas pernas (fallback conservador) | "somado" |
+
+A coluna **Vlr Redespacho** sempre mostra o valor da perna 2 do(s) pedido(s) (traço quando não há redespacho). O casamento usa a **raiz** do CNPJ (8 dígitos), então filiais do mesmo grupo econômico casam normalmente.
+
+<Note>
+  Pedidos sem redespacho não mudam em nada: o Valor Aprovado continua sendo a cotação aprovada (+ rateio de carregamento, quando houver).
+</Note>
+
 ## Interpretando a Diferença
 
 | Situação | Significado |

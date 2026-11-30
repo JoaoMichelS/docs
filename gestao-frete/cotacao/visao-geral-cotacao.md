@@ -58,3 +58,12 @@ Após criar uma cotação (em qualquer modalidade), o próximo passo é a **apro
 <Note>
   Cada tipo de cotação gera registros que aparecem automaticamente na tela de aprovação. O gestor não precisa saber em qual tela a cotação foi criada — todas convergem para o mesmo fluxo de aprovação.
 </Note>
+
+## Pedidos com Redespacho (duas pernas de frete)
+
+Um pedido passa a ter **duas precificações** quando já tem cotação **registrada ou aprovada** na 101/105 e recebe uma coleta com **cotação padrão** — a decisão é 100% pelo estado do pedido (o campo `FRETEREDESPACHO` do ERP é apenas informativo):
+
+1. **Perna principal** — cotação normal (101), aprovada pelo gestor na tela 105;
+2. **Perna de redespacho** — cotação padrão (103), aplicada automaticamente na criação da coleta, gravada em campos próprios (`VALORCOTREDESP*`) sem tocar a aprovação da perna principal.
+
+As duas pernas coexistem em qualquer ordem e são **somadas** no Valor Aprovado da conferência de CTE (108). O cancelamento da coleta remove apenas a perna de redespacho. Detalhes em [Cotação Padrão](/gestao-frete/cotacao/cotacao-padrao) e [Criar Coleta](/gestao-frete/coleta/criar-coleta).

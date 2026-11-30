@@ -71,3 +71,9 @@ Quando pedidos são agrupados, o sistema registra o vínculo na tabela de carreg
 <Note>
   O agrupamento por carregamento é especialmente útil para otimizar custos de frete, pois permite negociar um valor único para múltiplas entregas na mesma rota.
 </Note>
+
+## Interação com Redespacho e Aprovações
+
+- O caminho oficial de **aplicação** da cotação padrão é a criação de coleta (rotina 109). Nesta tela e no agrupamento por carregamento da 101, um pedido que já tenha **perna de redespacho aplicada** bloqueia o (re)agrupamento até a coleta padrão ser cancelada.
+- A aprovação de cotação de carregamento **nunca sobrescreve** uma aprovação individual do gestor (slots 1..8) — o sistema bloqueia com a lista dos pedidos.
+- Pedido de redespacho que recebeu a perna 2 **não aparece** na listagem de aprovados 'C' desta tela — a perna é visível na 105 (selo/bloco) e na conferência 108 (coluna Vlr Redespacho).

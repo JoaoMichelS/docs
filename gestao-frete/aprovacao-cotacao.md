@@ -36,6 +36,19 @@ Na tela de aprovação, o gestor visualiza até **9 opções de valor** para cad
 | **Ocorrência** | Valor de ocorrência |
 | **CTE Complementar** | Valor de CTE complementar |
 
+## Perna de Redespacho
+
+Pedidos com redespacho ganham uma **segunda precificação** além da cotação aprovada pelo gestor: a **perna de redespacho**, aplicada automaticamente pela cotação padrão quando a coleta é criada.
+
+Na tela 105:
+
+- A coluna **Tipo Frete Redespacho** exibe um selo **"Redespacho: R$ X"** quando a perna já foi aplicada;
+- No detalhe do pedido, um bloco informativo mostra o valor rateado, o total, a transportadora do redespacho e quem/quando aplicou.
+
+<Note>
+  A perna de redespacho é **somente leitura** nesta tela — ela pertence à coleta. A aprovação, recusa e recotação da cotação normal seguem funcionando exatamente como antes, sem tocar a perna de redespacho. Para remover a perna, cancele a coleta padrão correspondente.
+</Note>
+
 ## Aprovar uma Cotação
 
 <Steps>

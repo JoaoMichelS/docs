@@ -55,6 +55,20 @@ Ao salvar a coleta, o sistema executa automaticamente:
 3. **Envio de email** — um email automático é enviado para a transportadora com todos os detalhes da coleta
 4. **Geração de PDF** — um PDF da coleta é gerado e pode ser baixado a qualquer momento
 
+## Cotação Padrão e Redespacho
+
+Quando a coleta usa **cotação padrão**, o sistema classifica cada pedido dos carregamentos **antes de salvar**:
+
+A decisão é **100% pelo estado do pedido** (o campo `FRETEREDESPACHO` do ERP é só informativo):
+
+- **Pedido sem nenhuma cotação no ciclo** — recebe a cotação padrão integral (aprovação automática 'C'), como sempre. Coleta 100% nesse caso segue direto, sem passo extra.
+- **Pedido cotado (aguardando aprovação) ou já aprovado pelo gestor** — recebe a cotação padrão como **perna adicional**: a cotação da 101 é a perna 1, **continua na fila do gestor** e **nada é sobrescrito** (nenhuma cotação sai da fila por causa de uma coleta). Cada perna gera o próprio CTE, conferidos separadamente na 108. O resumo de confirmação lista esses pedidos e o valor rateado antes de salvar.
+- **Perna adicional já aplicada** — bloqueia a recriação até a coleta padrão anterior ser **cancelada** (o cancelamento limpa a perna).
+
+<Warning>
+  Coleta **RECUSADA** (rotina 110) mantém a perna de redespacho gravada — a coleta ainda existe. Para recriar a coleta padrão dos mesmos pedidos, mude a coleta de RECUSADA para **CANCELADA** primeiro: o cancelamento reverte a perna e destrava a recriação.
+</Warning>
+
 ## Campos do Formulário
 
 | Campo | Obrigatório | Descrição |

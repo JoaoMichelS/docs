@@ -105,3 +105,19 @@ Clique no botão **Exportar Excel** para baixar uma planilha com todos os dados 
 <Warning>
   Ao excluir uma cotação padrão, essa ação é irreversível. Certifique-se de que a cotação não está mais em uso antes de excluí-la.
 </Warning>
+
+## Aplicação na Coleta e Pedidos de Redespacho
+
+A cotação padrão é aplicada aos pedidos no momento da **criação da coleta** (rotina 109), quando o operador marca "usar cotação padrão". A regra depende do pedido:
+
+A decisão é **100% pelo estado do pedido** — o campo `FRETEREDESPACHO` do ERP é apenas informativo (coluna/filtro/selo nas telas) e nunca entra na regra:
+
+| Situação do pedido | O que acontece |
+|--------------------|----------------|
+| **Sem nenhuma cotação no ciclo** | Recebe a cotação padrão integral (comportamento tradicional: aprovação automática 'C' com o valor rateado por pedido) |
+| **Cotado (aguardando aprovação) ou já aprovado pelo gestor** | Recebe a cotação padrão como **perna adicional**, em campos próprios — a cotação da 101 é a perna 1, **continua/segue na fila do gestor** e **nada é sobrescrito**; cada perna gera o próprio CTE e a conferência (108) confere cada CTE contra a sua perna |
+| **Perna adicional já aplicada** | A coleta é bloqueada até a coleta padrão anterior ser **cancelada** |
+
+<Note>
+  Pedido de redespacho tem **duas precificações de frete**: a cotação normal aprovada pelo gestor (perna principal) e a cotação padrão da perna de redespacho, aplicada pela coleta. As duas coexistem e são somadas na conferência de CTE (108). O cancelamento da coleta remove somente a perna de redespacho.
+</Note>
