@@ -34,26 +34,30 @@ A pré-cotação é uma etapa preparatória que permite organizar os dados de fr
   </Step>
 </Steps>
 
-## Importar via Excel
+## Importar um Pedido em PDF
 
 <Steps>
-  <Step title="Baixar template">
-    Na tela de Pré-Cotação, clique no botão **Download Template** para baixar a planilha modelo.
+  <Step title="Abrir a importação">
+    Clique em **Importar Pedido**.
   </Step>
-  <Step title="Preencher o template">
-    Abra o arquivo Excel e preencha os dados seguindo o formato do template:
-    - Código da filial
-    - Código do cliente
-    - Produtos e quantidades
-    - Peso
+  <Step title="Escolher a filial e o arquivo">
+    Selecione a **filial** e o **PDF** do pedido, com até 10 MB.
   </Step>
-  <Step title="Fazer upload">
-    Clique no botão **Importar Excel** e selecione o arquivo preenchido.
+  <Step title="Enviar">
+    Clique em **Importar Arquivo**. A tela mostra **"Lendo o PDF…"**. Você pode fechar a janela e continuar trabalhando: o resultado chega por aviso.
   </Step>
-  <Step title="Validação automática">
-    O sistema valida os dados automaticamente. Caso haja erros, uma mensagem indicará quais linhas precisam de correção.
+  <Step title="Conferir os itens">
+    Se algum item não entrou, o aviso diz quantos ficaram de fora. Clique em **Ver** para saber o motivo de cada um.
   </Step>
 </Steps>
+
+- Cada pessoa tem uma leitura por vez.
+- Se a leitura falhar, nada é criado. Você pode tentar de novo com o mesmo arquivo.
+- O **mesmo PDF**, enviado de novo por você para a mesma filial em até **10 minutos**, não cria outra pré-cotação. O aviso leva à que já existe, pelo botão **Ver**.
+
+<Note>
+  A importação por planilha Excel saiu desta tela.
+</Note>
 
 ## Tabela de Pré-Cotações
 
@@ -67,7 +71,7 @@ A tela lista todas as pré-cotações com as seguintes colunas:
 | **Cód. Cliente** | Código do cliente |
 | **Cliente** | Nome do cliente |
 | **Peso Total** | Peso total calculado |
-| **Custo Total** | Valor total estimado |
+| **Custo Total** | Valor total da mercadoria |
 | **Status** | Situação atual da pré-cotação |
 | **Ações** | Botões de editar, visualizar e excluir |
 
@@ -76,6 +80,12 @@ A tela lista todas as pré-cotações com as seguintes colunas:
 - **Filial** — filtrar por filial de origem
 - **Cliente** — filtrar por cliente
 - **Produto** — filtrar por produto
+
+## Editar, Cotar e Excluir
+
+- Pré-cotação **aprovada** não pode mais ser alterada nem excluída.
+- Se outra pessoa mudou a pré-cotação depois que você a abriu, o sistema avisa e não grava. Confira e repita a ação.
+- A busca de cliente aceita nome, código ou CNPJ; a de produto, nome ou código.
 
 ## Funcionalidades Adicionais
 

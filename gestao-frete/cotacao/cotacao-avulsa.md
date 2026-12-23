@@ -27,9 +27,20 @@ A cotação avulsa é utilizada para registrar cotações de frete que não est�
     - **Transportadora 3** — nome e valor do frete
   </Step>
   <Step title="Salvar">
-    Clique em **Salvar** para registrar a cotação. Ela aparecerá automaticamente na tela de aprovação.
+    Clique em **Salvar** para registrar a cotação. A lista se atualiza na hora, e a cotação aparece na tela de aprovação. A transportadora pode ser salva sem valor, e valor negativo não é aceito.
   </Step>
 </Steps>
+
+<Note>
+  Na busca de produto, digite pelo menos **2 letras** do nome ou o código.
+</Note>
+
+## Quando Outra Pessoa Mexe no Mesmo Pedido
+
+Se alguém mudou a cotação enquanto você a editava, nada é gravado por cima. A tela mostra o que mudou e oferece duas opções:
+
+- **Ficar com o atual** — mantém o que a outra pessoa gravou;
+- **Salvar o meu** — grava os seus valores no lugar.
 
 ## Tabela de Cotações Avulsas
 
