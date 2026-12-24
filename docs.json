@@ -37,6 +37,7 @@
                   "gestao-frete/cotacao/cotacao-avulsa",
                   "gestao-frete/cotacao/cotacao-por-carregamento",
                   "gestao-frete/cotacao/cotacao-padrao",
+                  "gestao-frete/cotacao/leadtime-transportadoras",
                   "gestao-frete/aprovacao-cotacao"
                 ]
               },
@@ -45,6 +46,7 @@
                 "pages": [
                   "gestao-frete/pos-processo/upload-cte",
                   "gestao-frete/pos-processo/conferencia-cte",
+                  "gestao-frete/pos-processo/fechamentos-cte",
                   "gestao-frete/pos-processo/upload-canhoto"
                 ]
               },

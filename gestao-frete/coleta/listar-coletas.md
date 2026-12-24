@@ -10,7 +10,11 @@ A tela de lista de coletas permite visualizar, editar e gerenciar todas as colet
 
 ## Acessar a Lista
 
-No menu lateral, navegue até **100 - Gestão de Fretes > Coletas > 111 - Lista de Coletas**.
+No menu lateral, navegue até **100 - Gestão de Fretes > Coletas > 109 - Inserir Coleta**. A mesma tela cria e lista as coletas.
+
+<Note>
+  A antiga **111 - Lista de Coletas** saiu do sistema, e o endereço dela leva para esta tela. Se aparecer uma página pedindo acesso, solicite a rotina **109**.
+</Note>
 
 ## Tabela de Coletas
 
@@ -18,7 +22,7 @@ A tabela exibe todas as coletas com informações resumidas:
 
 | Coluna | Descrição |
 |--------|-----------|
-| **Status** | Situação da coleta (Pendente, Confirmada) |
+| **Status** | Situação da coleta (Pendente, Confirmada, Em trânsito, Concluída, Cancelada ou Recusada) |
 | **Transportadora** | Nome da transportadora |
 | **N. Carregamento** | Número do carregamento |
 | **Data de Chegada** | Data prevista de chegada |
@@ -30,10 +34,10 @@ A tabela exibe todas as coletas com informações resumidas:
 
 | Filtro | Descrição |
 |--------|-----------|
-| **Status** | Filtrar por status (Pendente, Confirmada) |
+| **Status** | Filtrar por status |
 | **Transportadora** | Filtrar por transportadora |
 | **N. Carregamento** | Filtrar por número de carregamento |
-| **Data (de/até)** | Filtrar por período |
+| **Gerada e Chegada (de/até)** | Filtrar pela data em que a coleta foi gerada ou pela data de chegada |
 
 ## Editar uma Coleta
 
@@ -59,18 +63,19 @@ A tabela exibe todas as coletas com informações resumidas:
   Toda edição de coleta exige uma **justificativa obrigatória**. Essa informação é registrada no histórico de alterações para fins de auditoria.
 </Warning>
 
-## Cancelamento e Cotação Padrão
+## Cancelamento, Recusa e Frete dos Pedidos
 
-Ao mudar uma coleta com cotação padrão (tipo PADRAO) para **CANCELADA**, o sistema reverte a precificação de forma **cirúrgica**, por pedido:
+Ao cancelar ou recusar uma coleta com cotação padrão, o sistema retira dos pedidos **somente o frete que essa coleta gravou**:
 
-- **Perna de redespacho** — limpa apenas os campos da perna 2; a cotação normal aprovada pelo gestor permanece intacta;
-- **Cotação padrão integral ('C')** — limpa os valores da padrão e a aprovação automática, como sempre. Uma aprovação feita pelo **gestor** na tela 105 nunca é apagada pelo cancelamento da coleta.
+- a cotação aprovada pelo gestor na tela 105 nunca é apagada;
+- o frete fica no pedido quando outra coleta ativa também o atende ou quando alguém mudou o valor depois;
+- os pedidos em que o frete foi mantido aparecem no aviso e no histórico da coleta.
 
-O histórico da coleta registra quantos pedidos tiveram cada perna revertida.
+A mesma regra vale ao trocar ou tirar a **distribuidora** de uma coleta. Se nenhum pedido pode receber a distribuidora escolhida, nada é gravado e a tela diz o motivo.
 
-<Note>
-  Coleta **RECUSADA** não reverte a precificação (a coleta ainda existe). Para liberar os pedidos para uma nova coleta padrão, mude de RECUSADA para **CANCELADA** — transição permitida que dispara a reversão.
-</Note>
+<Warning>
+  Coleta **recusada** não pode ser reaberta. Para atender os mesmos pedidos, crie outra coleta.
+</Warning>
 
 ## Histórico de Alterações
 
@@ -87,7 +92,11 @@ Para visualizar o histórico, clique no botão **Histórico** na coluna de açõ
 
 ## Exportar para Excel
 
-Clique no botão **Exportar Excel** para baixar uma planilha com todas as coletas (respeitando os filtros aplicados).
+Clique em **Exportar** para baixar uma planilha com as coletas dos filtros aplicados. As notas de saída aparecem com a filial, no formato `filial/nota`.
+
+<Note>
+  Cada planilha vai até **5.000 coletas**. Acima disso, o sistema avisa: filtre por data, status ou transportadora e exporte de novo.
+</Note>
 
 ## Download do PDF
 

@@ -72,6 +72,14 @@ Na tela 105:
   </Step>
 </Steps>
 
+## Se algo mudou enquanto a tela estava aberta
+
+A aprovação só grava o **valor** e a **transportadora** que estão na sua tela. Se outra pessoa mudou a cotação depois que você abriu o pedido, o sistema avisa e não aprova. Confira os valores novos e aprove de novo.
+
+- **Grupo com opções diferentes por pedido** — só os pedidos que mudaram ficam de fora; os outros são aprovados.
+- **Grupo com divisão igual** — uma mudança em qualquer pedido segura o grupo inteiro.
+- **Pedido que entrou no grupo depois** — também conta como mudança.
+
 ## Reprovar uma Cotação
 
 <Steps>

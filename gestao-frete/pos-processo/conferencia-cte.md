@@ -74,6 +74,10 @@ A coluna **Vlr Redespacho** sempre mostra o valor da perna 2 do(s) pedido(s) (tr
 | **Diferença negativa** | Transportadora cobrou **menos** que o aprovado |
 | **Diferença > R$ 0,50** | Gera notificação automática para o gestor |
 
+## Fechar a Conferência
+
+Depois de conferir, selecione os CTEs e agrupe-os em um fechamento por transportadora. Veja [Fechamentos de CTE](/gestao-frete/pos-processo/fechamentos-cte).
+
 ## Exportar Relatório
 
 Clique no botão **Exportar Excel** para gerar um relatório completo de conferência, incluindo todas as colunas e a diferença calculada para cada CTE.

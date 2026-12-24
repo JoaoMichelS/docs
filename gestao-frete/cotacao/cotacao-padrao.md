@@ -60,6 +60,10 @@ Ao acessar a tela (**100 - Gestão de Fretes > Cotação por Carregamento > 103 
   </Step>
 </Steps>
 
+<Note>
+  Se outra pessoa mudou a mesma cotação enquanto você a editava, o sistema avisa e não grava. Toda criação, edição, importação e exclusão fica registrada com o valor de antes e o de depois.
+</Note>
+
 ## Excluir Cotação Padrão
 
 <Steps>
@@ -80,15 +84,33 @@ Ao acessar a tela (**100 - Gestão de Fretes > Cotação por Carregamento > 103 
 
 <Steps>
   <Step title="Baixar template">
-    Clique no botão **Download Template** para baixar a planilha modelo.
+    Clique em **Download Template** para baixar a planilha modelo.
   </Step>
   <Step title="Preencher o template">
-    Preencha o arquivo com os dados: tipo de veículo, código da transportadora, código da filial e valor.
+    Preencha as colunas `tipo_carro`, `transportadora` (código) e `valor`. O valor pode usar vírgula ou ponto: `1234,56`, `1.234,56` ou `1234.56`.
   </Step>
-  <Step title="Fazer upload">
-    Clique em **Importar Excel** e selecione o arquivo preenchido. O sistema validará e importará os dados.
+  <Step title="Enviar">
+    Selecione o arquivo e clique em **Enviar Arquivo**.
   </Step>
 </Steps>
+
+A planilha entra **inteira ou não entra**. Se alguma linha tiver problema, aparece **"Planilha recusada. Nada foi gravado."** com a linha e o motivo. Corrija o arquivo e envie de novo.
+
+São recusados:
+
+| Motivo | Exemplo |
+|--------|---------|
+| Valor zero | `0,00` |
+| Valor em dúvida | `1.234`, que pode ser mil duzentos e trinta e quatro ou um e pouco |
+| Mais de duas casas decimais | `10,555` |
+| Linha repetida | Mesmo veículo e mesma transportadora em duas linhas |
+| Transportadora não cadastrada | Código que não existe |
+| Mais de uma aba | Deixe só a aba com os dados |
+| Mais de 1.000 linhas | Divida em mais de um arquivo |
+
+<Note>
+  O mesmo tipo de veículo escrito com ou sem acento, em maiúsculas ou minúsculas, conta como um só.
+</Note>
 
 ### Exportar
 

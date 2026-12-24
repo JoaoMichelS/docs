@@ -66,7 +66,7 @@ A decisão é **100% pelo estado do pedido** (o campo `FRETEREDESPACHO` do ERP �
 - **Perna adicional já aplicada** — bloqueia a recriação até a coleta padrão anterior ser **cancelada** (o cancelamento limpa a perna).
 
 <Warning>
-  Coleta **RECUSADA** (rotina 110) mantém a perna de redespacho gravada — a coleta ainda existe. Para recriar a coleta padrão dos mesmos pedidos, mude a coleta de RECUSADA para **CANCELADA** primeiro: o cancelamento reverte a perna e destrava a recriação.
+  Coleta **recusada** na portaria (rotina 110) não pode ser reaberta. A recusa já retira dos pedidos o frete que a coleta gravou, então basta criar outra coleta para eles.
 </Warning>
 
 ## Campos do Formulário

@@ -12,10 +12,10 @@ O Alpex Digital Hub oferece diferentes tipos de cotação para atender cenários
 
 | Tipo | Código | Descrição | Melhor para |
 |------|--------|-----------|-------------|
-| **Inserir Cotação** | 101 | Cotação direta vinculada a pedidos do ERP | Pedidos já existentes no sistema |
+| **Inserir Cotação** | 101 | Cotação direta vinculada a pedidos do ERP, um a um ou agrupados | Pedidos já existentes no sistema |
 | **Cotação Avulsa** | 102 | Cotação individual por cliente, não vinculada a pedido ERP | Fretes avulsos ou extraordinários |
 | **Cotação Padrão** | 103 | Tabela fixa de valores por tipo de veículo | Rotas e veículos com preço tabelado |
-| **Cotação por Carregamento** | 104 | Agrupa pedidos por carregamento | Múltiplos pedidos no mesmo veículo |
+| **Cotação por Carregamento** | 104 | Lista dos pedidos por carregamento, só para consulta | Conferir os pedidos de um carregamento |
 | **Pré-Cotação** | 106 | Preparação de dados para cotação futura | Envio prévio para transportadoras |
 
 ## Fluxograma de Decisão
@@ -27,7 +27,7 @@ flowchart TD
     Q1 -->|"Sim"| Q2{"Preciso agrupar vários\npedidos no mesmo veículo?"}
     Q1 -->|"Não"| AVULSA["Cotação Avulsa\n(102)"]
 
-    Q2 -->|"Sim"| CARREGAMENTO["Cotação por\nCarregamento (104)"]
+    Q2 -->|"Sim"| CARREGAMENTO["Inserir Cotação (101)\nagrupando os pedidos"]
     Q2 -->|"Não"| Q3{"Existe tabela de preço\nfixo para essa rota?"}
 
     Q3 -->|"Sim"| PADRAO["Cotação Padrão\n(103)"]

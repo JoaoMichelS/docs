@@ -31,16 +31,16 @@ flowchart LR
 
 ### 1. Pré-Cotação (Opcional)
 
-A pré-cotação permite preparar e organizar os dados antes de iniciar a cotação formal. Pode ser criada manualmente ou importada via planilha Excel. É enviada por email automaticamente para as transportadoras.
+A pré-cotação permite preparar e organizar os dados antes de iniciar a cotação formal. Pode ser criada manualmente ou a partir do PDF de um pedido. É enviada por email automaticamente para as transportadoras.
 
 ### 2. Cotação
 
-A cotação é o processo de obter e registrar os valores de frete junto às transportadoras. Existem 4 tipos:
+A cotação é o processo de obter e registrar os valores de frete junto às transportadoras. Conheça as telas:
 
 | Tipo | Descrição                                                   |
 |------|-------------------------------------------------------------|
 | **Cotação Avulsa** | Cotação individual por pedido/cliente                       |
-| **Cotação por Carregamento** | Agrupa pedidos por número de carregamento                   |
+| **Cotação por Carregamento** | Lista de pedidos por carregamento, só para consulta         |
 | **Cotação Padrão** | Tabela fixa de valores por tipo de veículo e transportadora |
 | **Inserir Cotação** | Cotação direta vinculada a pedidos do Winthor               |
 
@@ -58,7 +58,7 @@ O Conhecimento de Transporte Eletrônico (CTE) é importado via upload de XMLs. 
 
 ### 6. Conferência CTE
 
-Os CTEs importados são comparados com as cotações aprovadas para identificar divergências de valores.
+Os CTEs importados são comparados com as cotações aprovadas para identificar divergências de valores. Depois, os CTEs conferidos são reunidos em [fechamentos](/gestao-frete/pos-processo/fechamentos-cte) por transportadora.
 
 ### 7. Upload de Canhoto
 
@@ -79,12 +79,12 @@ O comprovante de entrega (canhoto) é digitalizado e anexado ao processo para en
 | 101 | Inserir Cotação | Cotação |
 | 102 | Cotação Avulsa | Cotação |
 | 103 | Cadastro de Cotação Padrão | Cotação |
-| 104 | Cotação por Carregamento | Cotação |
+| 104 | Cotação por Carregamento | Consulta |
 | 105 | Aprovar Cotação | Aprovação |
 | 106 | Pré-Cotação | Cotação |
 | 107 | Importar CTE | Pós-processo |
-| 108 | Conferência CTE | Pós-processo |
-| 109 | Inserir Coleta | Coleta |
+| 108 | Conferência CTE e Fechamentos | Pós-processo |
+| 109 | Inserir e Listar Coletas | Coleta |
 | 110 | Confirmar Coleta | Coleta |
-| 111 | Lista de Coletas | Coleta |
 | 112 | Dashboard | Relatórios |
+| 113 | Leadtime Transportadoras | Cadastro |
